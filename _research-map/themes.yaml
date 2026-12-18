@@ -24,7 +24,7 @@ lens:
   name: Equity
   note: the framework across all three
   color: '#7b3f98'
-  papers: [zhang2025poverty, zhang2024transition, li2022socioeconomic, lin2024subway, zhang2026transit]
+  papers: [zhang2019benefits, zhang2025poverty, zhang2024transition, li2022socioeconomic, lin2024subway, zhang2026transit]
 
 # Links come from words that titles and summaries share. Fix them by hand here:
 #   cut: [[key1, key2]]            remove a link
