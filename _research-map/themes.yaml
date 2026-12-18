@@ -9,7 +9,7 @@ themes:
     color: '#c2563f'
     papers: [zhang2024transition, zhang2025poverty, zhang2025wellbeing, brehmer2025biomass, zhang2019benefits]
     also: [li2025multiyear, li2022socioeconomic, ma2025voc, sternbach2026bp, xue2026respiratory]
-  - name: Environment
+  - name: Environment and infrastructure
     color: '#4f7f33'
     papers: [li2025multiyear, li2022socioeconomic, li2022lockdown, ma2025voc, lin2024subway, zhang2026transit]
     also: [zhang2019benefits, yuan2025grip, sternbach2022temperature]
