@@ -19,6 +19,13 @@
 .rmap-node { cursor: pointer; transition: opacity .2s; outline: none; }
 .rmap-node circle { stroke-width: 2.4; transition: transform .18s ease-out; }
 .rmap-node.rmap-hot circle { transform: scale(1.6); }
+.rmap-node circle.rmap-ring { stroke-width: 2; }
+/* the lens: a theme that runs across the circles */
+.rmap .rmap-lens { display: block; margin: 0 auto 10px; padding: 5px 16px; border: 1.5px solid currentColor; border-radius: 99px; background: #fff; font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.rmap .rmap-lens i { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; margin: 0 7px -2px 0; }
+.rmap .rmap-lens b { font-size: 16px; }
+.rmap .rmap-lens span { color: var(--rmap-muted); margin-left: 8px; }
+.rmap .rmap-lens:hover, .rmap .rmap-lens.rmap-on { box-shadow: inset 0 0 0 1px currentColor; }
 .rmap-node:focus-visible circle { stroke-width: 4; }
 .rmap-label { font-size: 13.5px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; transition: opacity .4s; cursor: pointer; }
 .rmap-label:hover { text-decoration: underline; text-underline-offset: 3px; }

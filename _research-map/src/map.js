@@ -24,7 +24,7 @@
       document.head.appendChild(st);
     }
 
-    var T = D.themes, R = 8, NS = "http://www.w3.org/2000/svg", cur = {};
+    var LENS = -1, T = D.themes, R = 8, NS = "http://www.w3.org/2000/svg", cur = {};
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var safeUrl = function (u) {  // only web, mail and same-site addresses
       if (!u) return "";
@@ -72,12 +72,25 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur.esc) cur.esc(); });
     document.addEventListener("click", function (e) { if (cur.outside && !box.contains(e.target)) cur.outside(); });
 
+    var lensEl = null, lensOn = function (on) {
+      if (lensEl) { lensEl.classList.toggle("rmap-on", on); lensEl.setAttribute("aria-pressed", String(on)); }
+    };
     var render = function (mode) {
       var beside = mode === "beside", B = D.layouts[mode], panes = [];
       box.innerHTML = '<div class="' + (beside ? "rmap-row" : "rmap-wrap") + '"></div>' +
         '<p class="rmap-key"><span class="rmap-k"><i class="rmap-dot"></i>Published <i class="rmap-dot rmap-hollow"></i>Working paper</span>' +
         (beside ? "" : '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a> \u00b7 <a href="#" data-mv="time">Timeline</a></span>') + "</p>";
-      var host = box.firstChild;
+      // lens: a theme that runs across all the circles; its papers wear a ring, and a click on its name shows them
+      lensEl = null;
+      if (D.lens) {
+        lensEl = document.createElement("button");
+        lensEl.type = "button"; lensEl.className = "rmap-lens"; lensEl.style.color = D.lens.color;
+        lensEl.setAttribute("aria-pressed", "false");
+        lensEl.innerHTML = '<i></i><b>' + esc(D.lens.name) + "</b>" + (D.lens.note ? "<span>" + esc(D.lens.note) + "</span>" : "");
+        lensEl.addEventListener("click", function (e) { e.stopPropagation(); panes[0].showLens(); });
+        box.insertBefore(lensEl, box.firstChild);
+      }
+      var host = box.querySelector(".rmap-row, .rmap-wrap");
       if (beside) {
         // the map and the timeline side by side, each pane as wide as its drawing, so both share one scale
         ["map", "time"].forEach(function (v) {
@@ -169,7 +182,8 @@
         held = null;
         themeOn = k;
         svg.classList.toggle("rmap-dim", k !== null);
-        P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.ts.indexOf(k) >= 0); });
+        P.forEach(function (p) { p.g.classList.toggle("rmap-on", k === LENS ? !!p.f.l : p.ts.indexOf(k) >= 0); });
+        lensOn(k === LENS);
         labels.forEach(function (e, j) { e.classList.toggle("rmap-on", j === k); });
       };
       var showTheme = function (k) {
@@ -228,6 +242,7 @@
         var c = T[p.theme].color;
         var g = el("g", { class: "rmap-node", transform: "translate(" + p.x + "," + p.y + ")", tabindex: 0, role: "button",
                           "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);
+        if (p.f.l) el("circle", { class: "rmap-ring", r: R + 3.6, style: "fill:none;stroke:" + D.lens.color }, g);
         el("circle", { r: R, style: "fill:" + (p.f.w ? "#fff" : c) + ";stroke:" + c }, g);  // inline, so the host page's CSS cannot recolor it
         // hover: the title at once; the card only on a click or tap
         g.addEventListener("mouseenter", function () { if (!fromTouch() && !grip) enter(i); });
@@ -491,13 +506,13 @@
       // the card: opens beside the dot, inside the map's box, never over the dot
       var openPop = function (i) {
         var p = P[i], f = p.f, u = safeUrl(f.u), img = safeUrl(f.f);
-        if (themeOn !== null) { themeOn = null; labels.forEach(function (e) { e.classList.remove("rmap-on"); }); }
+        if (themeOn !== null) { themeOn = null; lensOn(false); labels.forEach(function (e) { e.classList.remove("rmap-on"); }); }
         pinned = i; held = null; focus(i);
         others(function (q) { q.peerPin(i); });
         pop.innerHTML =
           '<button type="button" class="rmap-x" aria-label="Close">\u00d7</button>' +
           '<div class="rmap-head">' + (img ? '<img src="' + esc(/^(https?:|\/)/i.test(img) ? img : here + img) + '" alt="">' : "") +
-          '<div><span class="rmap-tag">' + p.ts.map(function (k) { return '<span style="color:' + esc(T[k].color) + '">' + esc(T[k].name) + "</span>"; }).join(" \u00b7 ") + "</span>" +
+          '<div><span class="rmap-tag">' + p.ts.map(function (k) { return '<span style="color:' + esc(T[k].color) + '">' + esc(T[k].name) + "</span>"; }).join(" \u00b7 ") + (f.l ? ' \u00b7 <span style="color:' + esc(D.lens.color) + '">' + esc(D.lens.name) + "</span>" : "") + "</span>" +
           (u ? '<a class="rmap-t" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.t) + "</a>" : '<span class="rmap-t">' + esc(f.t) + "</span>") +
           '<div class="rmap-au">' + byLine(f) + '</div><div class="rmap-ve"><em>' + esc(f.v) + "</em>" + yearOf(f) + "</div>" +
           (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") + "</div></div>" +
@@ -617,6 +632,7 @@
       api.peerPin = function (i) { setTheme(null); held = i; focus(i, true); };
       api.peerUnpin = function () { held = null; if (pinned === null && themeOn === null) unfocus(); };
       api.peerTheme = function (k) { unfocus(); setTheme(k); };
+      api.showLens = function () { showTheme(LENS); };
       api.closePop = function () { closePop(); };
       api.esc = function () { if (pinned !== null) closePop(); else if (themeOn !== null) showTheme(themeOn); };
       api.outside = function () { if (pinned !== null) closePop(); };

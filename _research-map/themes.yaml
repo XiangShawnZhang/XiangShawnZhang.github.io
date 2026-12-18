@@ -5,18 +5,26 @@
 layout: overlap
 
 themes:
-  - name: Household energy transition
+  - name: Energy
     color: '#c2563f'
     papers: [zhang2024transition, zhang2025poverty, zhang2025wellbeing, brehmer2025biomass, zhang2019benefits]
-    also: [li2025multiyear, sternbach2026bp, xue2026respiratory, ma2025voc]
-  - name: Air pollution exposure and inequality
-    color: '#0b4f6c'
+    also: [li2025multiyear, li2022socioeconomic, ma2025voc, sternbach2026bp, xue2026respiratory]
+  - name: Environment
+    color: '#4f7f33'
     papers: [li2025multiyear, li2022socioeconomic, li2022lockdown, ma2025voc, lin2024subway]
-    also: [yuan2025grip]
-  - name: Health effects
-    color: '#5f8a3a'
+    also: [zhang2019benefits, yuan2025grip, sternbach2022temperature]
+  - name: Health
+    color: '#0b4f6c'
     papers: [sternbach2026bp, xue2026respiratory, yuan2025grip, sternbach2022temperature]
     also: [zhang2019benefits, lin2024subway]
+
+# The framework that runs across the three circles. Its papers wear a ring, and a click on its name
+# shows only them. A paper listed here must also be in a theme above.
+lens:
+  name: Equity
+  note: the framework across all three
+  color: '#7b3f98'
+  papers: [zhang2025poverty, zhang2024transition, li2022socioeconomic, lin2024subway]
 
 # Links come from words that titles and summaries share. Fix them by hand here:
 #   cut: [[key1, key2]]            remove a link

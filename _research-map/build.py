@@ -181,6 +181,15 @@ def load(papers_path, themes_path):
             fail(f"{papers_path}: posted: of '{p['key']}' should be a year, like 2022, not {p.get('posted')!r}")
         working = str(p.get("status", "published")).lower().startswith("work")
         p["posted"] = int(ps) if ps and not working and int(ps) < p["ynum"] else None
+    # lens: one more theme, drawn across the others: its papers wear a ring
+    lens = tdoc.get("lens")
+    if lens is not None:
+        if not isinstance(lens, dict) or not lens.get("name") or not isinstance(lens.get("papers"), list):
+            fail(f"{themes_path}: lens: needs a name and a list of papers")
+        for k in lens["papers"]:
+            if str(k) not in byk:
+                fail(f"{themes_path}: lens: lists '{k}', which is not in {papers_path}")
+            byk[str(k)]["lens"] = True
     return pdoc, tdoc, papers, themes, layout
 
 
@@ -563,7 +572,7 @@ def split(out, papers):
     return [out[i] for i in range(n)], [[i] + out[n + i] for i in range(n) if n + i in out]
 
 
-def timeline(papers, themes, W, H, step=19, right=40):
+def timeline(papers, themes, W, H, step=25, right=40):
     """A lane per theme (its name in the left margin), a column per year; papers of the same theme and
     year sit in a small grid."""
     left = 46 + 7 * max(len(t["name"]) for t in themes)
@@ -591,7 +600,7 @@ def timeline(papers, themes, W, H, step=19, right=40):
                                  int(top + len(themes) * lane + 50))
 
 
-def timeline_tall(papers, themes, W, step=19):
+def timeline_tall(papers, themes, W, step=25):
     """The timeline turned on its side for narrow screens: a column per theme (its name on top), a row
     per year (years down the left side); papers of the same theme and year sit side by side, and a year
     with more papers gets a taller row."""
@@ -721,11 +730,14 @@ def build(papers_path, themes_path, out_dir):
         owner=pdoc.get("name") or "", style=layout, layouts=layouts,
         themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
+        lens=dict(name=str(tdoc["lens"]["name"]), note=str(tdoc["lens"].get("note") or ""),
+                  color=tdoc["lens"].get("color") or "#7b3f98") if tdoc.get("lens") else None,
         papers=[dict(
             t=plain(p["title"]), h=plain(p.get("handle")), a=[str(x) for x in p.get("authors") or []],
             v=plain(p.get("venue")), y=p["ylabel"], w=str(p.get("status", "published")).lower().startswith("work"),
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
+            **({"l": 1} if p.get("lens") else {}),
             **({"ps": p["posted"]} if p["posted"] else {})) for i, p in enumerate(papers)],
         links=E,
     )
