@@ -125,6 +125,15 @@ papers:
 
   # --- Working papers -----------------------------------------------------------------------------
 
+  - key: zhang2026transit
+    title: "Transit Equity, Commuting Patterns, and Neighbourhood Change: Evidence from Toronto and Los Angeles"
+    handle: Transit Equity and Neighbourhood Change
+    authors: [Xiang Zhang, et al.]
+    year: 2026
+    status: working
+    venue: Under review
+    summary: How evenly transit service is distributed across neighbourhoods, whether it reaches the residents who need it most, and how it relates to commuting and neighbourhood composition.
+
   - key: zhang2025poverty
     title: "Expenditure versus comfort: distributional impacts on household space heating energy transition program in rural China"
     handle: "Expenditure versus Comfort: Energy Poverty"

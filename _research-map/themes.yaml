@@ -11,7 +11,7 @@ themes:
     also: [li2025multiyear, li2022socioeconomic, ma2025voc, sternbach2026bp, xue2026respiratory]
   - name: Environment
     color: '#4f7f33'
-    papers: [li2025multiyear, li2022socioeconomic, li2022lockdown, ma2025voc, lin2024subway]
+    papers: [li2025multiyear, li2022socioeconomic, li2022lockdown, ma2025voc, lin2024subway, zhang2026transit]
     also: [zhang2019benefits, yuan2025grip, sternbach2022temperature]
   - name: Health
     color: '#0b4f6c'
@@ -24,9 +24,12 @@ lens:
   name: Equity
   note: the framework across all three
   color: '#7b3f98'
-  papers: [zhang2025poverty, zhang2024transition, li2022socioeconomic, lin2024subway]
+  papers: [zhang2025poverty, zhang2024transition, li2022socioeconomic, lin2024subway, zhang2026transit]
 
 # Links come from words that titles and summaries share. Fix them by hand here:
 #   cut: [[key1, key2]]            remove a link
 #   add: [[key1, key2, reason]]    add a link
+add:
+  - [zhang2026transit, lin2024subway, transit and commuting equity]
+
 ignore_words: [effects, impacts, china, chinese, beijing, adults, rural, study, household, households, north, environmental]
