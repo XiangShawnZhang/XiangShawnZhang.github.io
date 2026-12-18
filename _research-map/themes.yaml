@@ -1,0 +1,24 @@
+# The circles on the map. Each paper goes under papers: of one theme (its color); list it under
+# also: of another theme if it belongs there too, and it sits where the circles overlap.
+# layout: overlap takes two or three themes.
+
+layout: overlap
+
+themes:
+  - name: Household energy transition
+    color: '#c2563f'
+    papers: [zhang2024transition, zhang2025poverty, zhang2025wellbeing, brehmer2025biomass, zhang2019benefits]
+    also: [li2025multiyear, sternbach2026bp, xue2026respiratory, ma2025voc]
+  - name: Air pollution exposure and inequality
+    color: '#0b4f6c'
+    papers: [li2025multiyear, li2022socioeconomic, li2022lockdown, ma2025voc, lin2024subway]
+    also: [yuan2025grip]
+  - name: Health effects
+    color: '#5f8a3a'
+    papers: [sternbach2026bp, xue2026respiratory, yuan2025grip, sternbach2022temperature]
+    also: [zhang2019benefits, lin2024subway]
+
+# Links come from words that titles and summaries share. Fix them by hand here:
+#   cut: [[key1, key2]]            remove a link
+#   add: [[key1, key2, reason]]    add a link
+ignore_words: [effects, impacts, china, chinese, beijing, adults, rural, study, household, households, north, environmental]

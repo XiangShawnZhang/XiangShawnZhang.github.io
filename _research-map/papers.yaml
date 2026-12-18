@@ -1,0 +1,155 @@
+# Publications shown on the homepage map. Edit this file to add or change a paper, then put the
+# paper's key under a theme in themes.yaml. The map is rebuilt automatically after each commit.
+#
+#   key       a short unique id, used in themes.yaml
+#   handle    short label shown when pointing at the dot
+#   status    working = hollow dot; leave out for a published paper
+#   summary   one sentence shown on the card
+#   abstract  optional; not shown when there is a summary, but its words help decide the links
+#   image     the picture on the card (full web address; files live in images/)
+
+name: Xiang Zhang
+
+papers:
+
+  # --- Published ----------------------------------------------------------------------------------
+
+  - key: sternbach2026bp
+    title: "China’s Clean Heating Policy and Effects on Blood Pressure in Rural Beijing Adults"
+    handle: Clean Heating Policy and Blood Pressure
+    authors: [Talia Sternbach, Sam Harper, Xiaoying Li, Collin Brehmer, Yuanxun Zhang, Wenlu Yuan, Shu Tao, Kaibing Xue, Kennedy Hirst, Guofeng Shen, Christopher Barrington-Leigh, Xiang Zhang, Brian Robinson, Ellison Carter, Jill Baumgartner]
+    year: 2026
+    venue: Environmental Health Perspectives
+    url: https://doi.org/10.1021/EHP.6c00053
+    summary: "China's Clean Heating Policy, which replaced coal-based residential heating with cleaner energy sources, contributed to reductions in blood pressure among rural residents, highlighting the potential cardiovascular health benefits of household energy transitions."
+    image: https://xiangshawnzhang.github.io/images/TS-EHP.png
+
+  - key: xue2026respiratory
+    title: "Effects of China’s Clean Heating Policy on respiratory symptoms and airway inflammation in adults: a quasi-experimental study in rural Beijing"
+    handle: Clean Heating Policy and Respiratory Health
+    authors: [Kaibing Xue, Jill Baumgartner, Sam Harper, Talia Sternbach, Xiaoying Li, Jing Shang, Wenlu Yuan, Jian Ma, Xiang Zhang, Ellison Carter, Brian Robinson, Yuanxun Zhang]
+    year: 2026
+    venue: American Journal of Respiratory and Critical Care Medicine
+    url: https://doi.org/10.1093/ajrccm/aamag181
+    summary: Empirical evidence that household energy intervention can yield health benefits.
+    image: https://xiangshawnzhang.github.io/images/AJRCCM.png
+
+  - key: li2025multiyear
+    title: "Multi-year Evaluation of a Clean Heating Policy on Residents' Air Pollution Exposures in Beijing, China"
+    handle: Clean Heating Policy and Air Pollution Exposure
+    authors: [Xiaoying Li, Collin Brehmer, Kennedy Hirst, Talia Sternbach, Wenlu Yuan, Xiang Zhang, Christopher Barrington-Leigh, Jill Baumgartner, Sam Harper, Brian Robinson, Guofeng Shen, Shu Tao, Yuanxun Zhang, Ellison Carter]
+    year: 2025
+    venue: Environmental Science & Technology
+    url: https://doi.org/10.1021/acs.est.5c05769
+    summary: "A comprehensive evaluation of the Clean Heating Policy on air quality: indoor, outdoor, and personal exposure."
+    image: https://xiangshawnzhang.github.io/images/est2.png
+
+  - key: yuan2025grip
+    title: Effects of outdoor and household air pollution on hand grip strength in a longitudinal study of predominantly rural Beijing adults
+    handle: Air Pollution and Hand Grip Strength
+    authors: [Wenlu Yuan, Xiaoying Li, Collin Brehmer, Talia Sternbach, Xiang Zhang, Ellison Carter, Yuanxun Zhang, Guofeng Shen, Shu Tao, Jill Baumgartner, Sam Harper]
+    year: 2025
+    venue: International Journal of Environmental Research and Public Health
+    url: https://www.mdpi.com/1660-4601/22/8/1283
+    summary: "Air pollution and grip strength among rural adults: a health status indicator."
+    image: https://xiangshawnzhang.github.io/images/IJERPH.png
+
+  - key: ma2025voc
+    title: "Investigating Indoor VOC Complexities in Rural Beijing: Environmental, Resident Behavioral, and Household Energy-Use Paradigms"
+    handle: Indoor VOCs in Rural Beijing
+    authors: [Jian Ma, Xiaojing Zhu, Xiaoying Li, Xiang Zhang, Fangxin Zhao, Anqi Zhao, Kaibing Xue, Qinping Song, Lijing Wang, Xin Zhang, Ellison Carter, Sam Harper, Brian Robinson, Jill Baumgartner, Yuanxun Zhang]
+    year: 2025
+    venue: Building and Environment
+    url: https://www.sciencedirect.com/science/article/pii/S0360132325005232
+    summary: Assessment of indoor VOC exposure and contributing factors in North China rural households.
+    image: https://xiangshawnzhang.github.io/images/B%26E.png
+
+  - key: lin2024subway
+    title: "Unacknowledged health costs of subway transportation: commuting time dominant environmental inequality in PM2.5 exposure"
+    handle: Subway Commuting and PM2.5 Inequality
+    authors: [Huan Lin, Xiang Zhang, Yuhan Hu, Shiqiu Zhang]
+    year: 2024
+    venue: Journal of Transport & Health
+    url: https://www.sciencedirect.com/science/article/pii/S2214140524001117
+    summary: Inequities in health impacts of air pollution exposure during subway commuting in megacities.
+    image: https://xiangshawnzhang.github.io/images/jth.png
+
+  - key: zhang2024transition
+    title: "Rural Household Energy Transition in China: Trends and Challenges"
+    authors: [Xiang Zhang, Chris Barrington-Leigh, Brian E Robinson]
+    year: 2024
+    venue: Journal of Cleaner Production
+    url: https://www.sciencedirect.com/science/article/pii/S0959652624013192
+    summary: Temporal trends and spatial disparities in rural household energy transition in China.
+    image: https://xiangshawnzhang.github.io/images/CHET.png
+
+  - key: sternbach2022temperature
+    title: Effects of indoor and outdoor temperatures on blood pressure and central hemodynamics in a wintertime longitudinal study of Chinese adults
+    handle: Indoor Temperature and Blood Pressure
+    authors: [Talia J Sternbach, Sam Harper, Xiaoying Li, Xiang Zhang, Ellison Carter, Yuanxun Zhang, Guofeng Shen, Zhongjie Fan, Liancheng Zhao, Shu Tao, Jill Baumgartner]
+    year: 2022
+    venue: Journal of Hypertension
+    url: https://doi.org/10.1097/HJH.0000000000003198
+    summary: Winter home heating and cardiovascular health risks in rural elderly populations in China.
+    image: https://xiangshawnzhang.github.io/images/hyper.png
+
+  - key: li2022socioeconomic
+    title: Socioeconomic and demographic associations with wintertime air pollution exposures at household, community, and district scales in rural Beijing, China
+    handle: Socioeconomic Status and Air Pollution Exposure
+    authors: [Xiaoying Li, Jill Baumgartner, Christopher Barrington-Leigh, Sam Harper, Brian Robinson, Guofeng Shen, Talia Sternbach, Shu Tao, Xiang Zhang, Yuanxun Zhang, Ellison Carter]
+    year: 2022
+    venue: Environmental Science & Technology
+    url: https://doi.org/10.1021/acs.est.1c07402
+    summary: Wealthier rural households used more coal, while less wealthy households used more biomass, but overall exposures were similar across socioeconomic groups.
+    image: https://xiangshawnzhang.github.io/images/EST.png
+
+  - key: li2022lockdown
+    title: Field measurements of indoor and community air quality in rural Beijing before, during, and after the COVID-19 lockdown
+    handle: Rural Air Quality and the COVID-19 Lockdown
+    authors: [Xiaoying Li, Jill Baumgartner, Sam Harper, Xiang Zhang, Talia Sternbach, Christopher Barrington-Leigh, Collin Brehmer, Brian Robinson, Guofeng Shen, Yuanxun Zhang, Shu Tao, Ellison Carter]
+    year: 2022
+    venue: Indoor Air
+    url: https://doi.org/10.1111/ina.13095
+    summary: Impacts of the COVID-19 lockdown on indoor air quality in rural households.
+    image: https://xiangshawnzhang.github.io/images/indoor.png
+
+  - key: zhang2019benefits
+    title: Health and economic benefits of cleaner residential heating in the Beijing–Tianjin–Hebei region in China
+    handle: Health and Economic Benefits of Cleaner Heating
+    authors: [Xiang Zhang, Yana Jin, Hancheng Dai, Yang Xie, Shiqiu Zhang]
+    year: 2019
+    venue: Energy Policy
+    url: https://www.sciencedirect.com/science/article/pii/S0301421518308048
+    summary: "Environmental, health and economic benefits of the Clean Heating Policy in the Beijing-Tianjin-Hebei region. 🔥 ESI 1% Highly Cited Paper in May 2023."
+    image: https://xiangshawnzhang.github.io/images/EP.png
+
+  # --- Working papers -----------------------------------------------------------------------------
+
+  - key: zhang2025poverty
+    title: "Expenditure versus comfort: distributional impacts on household space heating energy transition program in rural China"
+    handle: "Expenditure versus Comfort: Energy Poverty"
+    authors: [Xiang Zhang, Chris Barrington-Leigh, Brian Robinson, et al.]
+    year: 2025
+    status: working
+    venue: In preparation
+    summary: Impacts of energy transition on rural households' energy poverty.
+    image: https://xiangshawnzhang.github.io/images/fuel_poverty.png
+
+  - key: zhang2025wellbeing
+    title: "Household Energy Transition and Subjective Well-being: A Difference-in-Difference Estimate of Outcomes in Rural North China"
+    handle: Energy Transition and Subjective Well-being
+    authors: [Xiang Zhang, Chris Barrington-Leigh, Brian Robinson, et al.]
+    year: 2025
+    status: working
+    venue: In preparation
+    summary: How do households experience the impact of clean heating on their quality of life?
+    image: https://xiangshawnzhang.github.io/images/well-being.png
+
+  - key: brehmer2025biomass
+    title: Impacts of a Coal-to-Clean Heating Policy on Untargeted Biomass Stove Use in Rural Beijing
+    handle: Heating Policy and Biomass Stove Use
+    authors: [Collin Brehmer, Talia Sternbach, Enkhuun Byambadorj, et al.]
+    year: 2025
+    status: working
+    venue: Submitted
+    summary: A fast and low-cost monitoring approach for household stove use behavior.
